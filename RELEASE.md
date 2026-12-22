@@ -1,1 +1,4 @@
-- Add missing use statement in AzureFactory (#49)
+- Require PHP 8.2 or later
+- Replace the abandoned Microsoft Azure SDK and league/flysystem-azure-blob-storage with azure-oss/storage-blob-flysystem
+- Update dependencies (google/cloud-storage 2, spatie/flysystem-dropbox 3, Guzzle 8…) for PHP 8.4 compatibility
+- Make implicitly nullable parameter types explicit (deprecated in PHP 8.4)
