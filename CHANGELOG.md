@@ -4,9 +4,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## \[Unreleased\]
+## \[v3.2.1-p1\] - 2026-12-22
 ### Changed
-- Require PHP 8.2 or later
+- Require PHP 8.2 or later and Omeka S 4
 - Replace the abandoned Microsoft Azure SDK and league/flysystem-azure-blob-storage with azure-oss/storage-blob-flysystem
 - Update dependencies (google/cloud-storage 2, spatie/flysystem-dropbox 3, Guzzle 8…) for PHP 8.4 compatibility
 - Make implicitly nullable parameter types explicit (deprecated in PHP 8.4)
