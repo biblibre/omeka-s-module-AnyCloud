@@ -25,7 +25,7 @@ class AnyCloudFactory implements FactoryInterface
      *
      * @return \Omeka\File\Store\StoreInterface
      */
-    public function __invoke(ContainerInterface $serviceLocator, $requestedName, array $options = null)
+    public function __invoke(ContainerInterface $serviceLocator, $requestedName, ?array $options = null)
     {
         $settings = $serviceLocator->get('Omeka\Settings');
         $anycloud_adapter = $settings->get('anycloud_adapter', []);
