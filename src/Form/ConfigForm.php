@@ -39,8 +39,8 @@ class ConfigForm extends Form
     private function addAdapter(): void
     {
         $this->add([
-            'name'    => 'anycloud_adapter',
-            'type'    => Fieldset::class,
+            'name' => 'anycloud_adapter',
+            'type' => Fieldset::class,
             'options' => [
                 'label' => 'Any Cloud Adapter',
             ],
@@ -50,19 +50,19 @@ class ConfigForm extends Form
         ]);
         $adapterFieldset = $this->get('anycloud_adapter');
         $adapterFieldset->add([
-            'name'    => 'adapter',
-            'type'    => Element\Select::class,
+            'name' => 'adapter',
+            'type' => Element\Select::class,
             'options' => [
-                'label'         => 'Cloud Service Adapter: ',
+                'label' => 'Cloud Service Adapter: ',
                 'value_options' => [
-                    'default'       => 'Omeka Default (local server)',
-                    'aws'           => 'Amazon S3 Storage',
-                    'azure'         => 'Microsoft Azure Storage',
-                    'google'        => 'Google Cloud Storage',
-                    'wasabi'        => 'Wasabi Cloud Storage',
+                    'default' => 'Omeka Default (local server)',
+                    'aws' => 'Amazon S3 Storage',
+                    'azure' => 'Microsoft Azure Storage',
+                    'google' => 'Google Cloud Storage',
+                    'wasabi' => 'Wasabi Cloud Storage',
                     'digital_ocean' => 'DigitalOcean Spaces',
-                    'scaleway'      => 'Scaleway Object Storage',
-                    'dropbox'       => 'Dropbox',
+                    'scaleway' => 'Scaleway Object Storage',
+                    'dropbox' => 'Dropbox',
                 ],
             ],
             'attributes' => [
@@ -80,68 +80,68 @@ class ConfigForm extends Form
      */
     private function addS3($id, $name, $label = null): void
     {
-        $label = $label === null ? $label : $label.' ';
+        $label = $label === null ? $label : $label . ' ';
         $this->add([
-            'name'    => 'anycloud_'.$id,
-            'type'    => Fieldset::class,
+            'name' => 'anycloud_' . $id,
+            'type' => Fieldset::class,
             'options' => [
                 'label' => $name,
             ],
             'attributes' => [
-                'class' => $id.' fieldset',
+                'class' => $id . ' fieldset',
             ],
         ]);
-        $awsFieldset = $this->get('anycloud_'.$id);
+        $awsFieldset = $this->get('anycloud_' . $id);
         $awsFieldset->add([
-            'name'    => $id.'_key',
-            'type'    => Element\Text::class,
+            'name' => $id . '_key',
+            'type' => Element\Text::class,
             'options' => [
-                'label' => $label.'AWS Key',
+                'label' => $label . 'AWS Key',
             ],
             'attributes' => [
-                'id' => $id.'_key',
+                'id' => $id . '_key',
             ],
         ]);
         $awsFieldset->add([
-            'name'    => $id.'_secret_key',
-            'type'    => Element\Text::class,
+            'name' => $id . '_secret_key',
+            'type' => Element\Text::class,
             'options' => [
-                'label' => $label.'AWS Secret Key',
+                'label' => $label . 'AWS Secret Key',
             ],
             'attributes' => [
-                'id'   => $id.'_secret_key',
+                'id' => $id . '_secret_key',
                 'cols' => '100',
             ],
         ]);
         $awsFieldset->add([
-            'name'    => $id.'_bucket',
-            'type'    => Element\Text::class,
+            'name' => $id . '_bucket',
+            'type' => Element\Text::class,
             'options' => [
-                'label' => $label.'AWS Bucket',
+                'label' => $label . 'AWS Bucket',
             ],
             'attributes' => [
-                'id' => $id.'_bucket',
+                'id' => $id . '_bucket',
             ],
         ]);
         $awsFieldset->add([
-            'name'    => $id.'_region',
-            'type'    => Element\Text::class,
+            'name' => $id . '_region',
+            'type' => Element\Text::class,
             'options' => [
-                'label' => $label.'AWS Region',
+                'label' => $label . 'AWS Region',
             ],
             'attributes' => [
-                'id' => $id.'_region',
+                'id' => $id . '_region',
             ],
         ]);
         $awsFieldset->add([
-            'name'    => $id.'_endpoint',
-            'type'    => Element\Text::class,
+            'name' => $id . '_endpoint',
+            'type' => Element\Text::class,
             'options' => [
-                'label' => $label.'AWS Endpoint',
-                'info'  => 'Can usually leave blank unless you have a custom endpoint set up. See https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region',
+                'label' => $label . 'AWS Endpoint',
+                'info' => 'Can usually leave blank unless you have a custom endpoint set up. See https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region',
             ],
             'attributes' => [
-                'id' => $id.'_endpoint',
+                'id' => $id . '_endpoint',
             ],
         ]);
     }
@@ -152,8 +152,8 @@ class ConfigForm extends Form
     private function addAzure(): void
     {
         $this->add([
-            'name'    => 'anycloud_azure',
-            'type'    => Fieldset::class,
+            'name' => 'anycloud_azure',
+            'type' => Fieldset::class,
             'options' => [
                 'label' => 'Microsoft Azure Storage',
             ],
@@ -163,8 +163,8 @@ class ConfigForm extends Form
         ]);
         $azureFieldset = $this->get('anycloud_azure');
         $azureFieldset->add([
-            'name'    => 'azure_account_name',
-            'type'    => Element\Text::class,
+            'name' => 'azure_account_name',
+            'type' => Element\Text::class,
             'options' => [
                 'label' => 'Azure Account Name',
             ],
@@ -173,8 +173,8 @@ class ConfigForm extends Form
             ],
         ]);
         $azureFieldset->add([
-            'name'    => 'azure_account_key',
-            'type'    => Element\Text::class,
+            'name' => 'azure_account_key',
+            'type' => Element\Text::class,
             'options' => [
                 'label' => 'Azure Account Key',
             ],
@@ -183,8 +183,8 @@ class ConfigForm extends Form
             ],
         ]);
         $azureFieldset->add([
-            'name'    => 'azure_container_name',
-            'type'    => Element\Text::class,
+            'name' => 'azure_container_name',
+            'type' => Element\Text::class,
             'options' => [
                 'label' => 'Azure Container Name',
             ],
@@ -193,11 +193,11 @@ class ConfigForm extends Form
             ],
         ]);
         $azureFieldset->add([
-            'name'    => 'azure_endpoint',
-            'type'    => Element\Text::class,
+            'name' => 'azure_endpoint',
+            'type' => Element\Text::class,
             'options' => [
                 'label' => 'Azure Endpoint',
-                'info'  => 'Can usually leave blank unless you have a custom endpoint set up',
+                'info' => 'Can usually leave blank unless you have a custom endpoint set up',
             ],
             'attributes' => [
                 'id' => 'azure_endpoint',
@@ -211,8 +211,8 @@ class ConfigForm extends Form
     private function addGoogle(): void
     {
         $this->add([
-            'name'    => 'anycloud_google',
-            'type'    => Fieldset::class,
+            'name' => 'anycloud_google',
+            'type' => Fieldset::class,
             'options' => [
                 'label' => 'Google Cloud Storage',
             ],
@@ -222,8 +222,8 @@ class ConfigForm extends Form
         ]);
         $googleFieldset = $this->get('anycloud_google');
         $googleFieldset->add([
-            'name'    => 'google_project_id',
-            'type'    => Element\Text::class,
+            'name' => 'google_project_id',
+            'type' => Element\Text::class,
             'options' => [
                 'label' => 'Google Project ID',
             ],
@@ -232,8 +232,8 @@ class ConfigForm extends Form
             ],
         ]);
         $googleFieldset->add([
-            'name'    => 'google_bucket_name',
-            'type'    => Element\Text::class,
+            'name' => 'google_bucket_name',
+            'type' => Element\Text::class,
             'options' => [
                 'label' => 'Google Bucket Name',
             ],
@@ -242,11 +242,11 @@ class ConfigForm extends Form
             ],
         ]);
         $googleFieldset->add([
-            'name'    => 'google_credentials_path',
-            'type'    => Element\Text::class,
+            'name' => 'google_credentials_path',
+            'type' => Element\Text::class,
             'options' => [
                 'label' => 'Google Credentials Path',
-                'info'  => 'Replace {CONFIG} with the name of your Google credentials file stored at the listed path',
+                'info' => 'Replace {CONFIG} with the name of your Google credentials file stored at the listed path',
                 'value' => '/src/Service/File/Adapter/Google/{CONFIG}.json',
             ],
             'attributes' => [
@@ -254,11 +254,11 @@ class ConfigForm extends Form
             ],
         ]);
         $googleFieldset->add([
-            'name'    => 'google_storage_uri',
-            'type'    => Element\Text::class,
+            'name' => 'google_storage_uri',
+            'type' => Element\Text::class,
             'options' => [
                 'label' => 'Google Storage URI',
-                'info'  => 'You can usually leave this as the default unless you have tweaked other settings',
+                'info' => 'You can usually leave this as the default unless you have tweaked other settings',
                 'value' => 'https://storage.googleapis.com',
             ],
             'attributes' => [
@@ -273,8 +273,8 @@ class ConfigForm extends Form
     private function addDropbox(): void
     {
         $this->add([
-            'name'    => 'anycloud_dropbox',
-            'type'    => Fieldset::class,
+            'name' => 'anycloud_dropbox',
+            'type' => Fieldset::class,
             'options' => [
                 'label' => 'Dropbox',
             ],
@@ -284,8 +284,8 @@ class ConfigForm extends Form
         ]);
         $dropboxFieldset = $this->get('anycloud_dropbox');
         $dropboxFieldset->add([
-            'name'    => 'dropbox_access_token',
-            'type'    => Element\Text::class,
+            'name' => 'dropbox_access_token',
+            'type' => Element\Text::class,
             'options' => [
                 'label' => 'Dropbox Access Token',
             ],

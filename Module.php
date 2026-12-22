@@ -21,7 +21,7 @@ class Module extends AbstractModule
      */
     public function getConfig(): array
     {
-        return include __DIR__.'/config/module.config.php';
+        return include __DIR__ . '/config/module.config.php';
     }
 
     /**
@@ -34,7 +34,7 @@ class Module extends AbstractModule
         parent::onBootstrap($event);
 
         $this->setFileStoreAlias();
-        require __DIR__.'/vendor/autoload.php'; // Add autoloader for module-specific requirements
+        require __DIR__ . '/vendor/autoload.php'; // Add autoloader for module-specific requirements
     }
 
     /**
@@ -44,7 +44,7 @@ class Module extends AbstractModule
      */
     public function install(ServiceLocatorInterface $serviceLocator): void
     {
-        if (!file_exists(__DIR__.'/vendor/autoload.php')) {
+        if (!file_exists(__DIR__ . '/vendor/autoload.php')) {
             throw new ModuleCannotInstallException('The Any Cloud components via composer should be installed. See module’s installation documentation.');
         }
         $settings = $serviceLocator->get('Omeka\Settings');
@@ -99,7 +99,7 @@ class Module extends AbstractModule
         foreach (['aws', 'azure', 'digital_ocean', 'dropbox', 'google', 'scaleway', 'wasabi'] as $key) {
             if (isset($config['file_store'][$key])) {
                 $fieldset = $form->get("anycloud_$key");
-                $fieldset->setLabel($fieldset->getLabel().' (disabled because configuration exists in local.config.php)');
+                $fieldset->setLabel($fieldset->getLabel() . ' (disabled because configuration exists in local.config.php)');
                 foreach ($fieldset->getElements() as $element) {
                     $element->setAttribute('disabled', true);
                 }
@@ -152,7 +152,7 @@ class Module extends AbstractModule
      */
     protected function manageSettings($settings, $process, $key = 'config'): void
     {
-        $config = require __DIR__.'/config/module.config.php';
+        $config = require __DIR__ . '/config/module.config.php';
         $defaultSettings = $config[strtolower(__NAMESPACE__)][$key];
         foreach ($defaultSettings as $name => $value) {
             switch ($process) {

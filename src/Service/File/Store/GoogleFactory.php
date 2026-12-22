@@ -16,7 +16,7 @@ class GoogleFactory extends AbstractFlysystemFactory
     protected function getFilesystemAdapter(array $config): FilesystemAdapter
     {
         $client = new StorageClient([
-            'projectId'   => $config['project_id'],
+            'projectId' => $config['project_id'],
             'keyFilePath' => sprintf('%s/modules/AnyCloud%s', OMEKA_PATH, $config['credentials_path']),
         ]);
         $bucket = $client->bucket($config['bucket_name']);

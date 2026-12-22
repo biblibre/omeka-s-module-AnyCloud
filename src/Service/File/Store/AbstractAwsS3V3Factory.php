@@ -12,12 +12,12 @@ abstract class AbstractAwsS3V3Factory extends AbstractFlysystemFactory
     {
         $options = [
             'credentials' => [
-                'key'    => $config['key'],
+                'key' => $config['key'],
                 'secret' => $config['secret'] ?? $config['secret_key'],
             ],
-            'region'   => $config['region'],
+            'region' => $config['region'],
             'endpoint' => $config['endpoint'],
-            'version'  => 'latest',
+            'version' => 'latest',
         ];
         $client = new S3Client($options);
         $adapter = new AwsS3V3Adapter($client, $config['bucket']);

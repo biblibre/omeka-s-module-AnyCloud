@@ -8,7 +8,7 @@ $version = ltrim($argv[1], 'v');
 $ini = file_get_contents('./AnyCloud/config/module.ini');
 
 // Replace with correct version from the tag name
-$file = preg_replace('/(version\s*=\s)\"(.*?)\"(.*?)\n/', '$1"'.$version.'"$3'."\n", $ini);
+$file = preg_replace('/(version\s*=\s)\"(.*?)\"(.*?)\n/', '$1"' . $version . '"$3' . "\n", $ini);
 
 // Open the `module.ini` file
 $fp = fopen('./AnyCloud/config/module.ini', 'w');

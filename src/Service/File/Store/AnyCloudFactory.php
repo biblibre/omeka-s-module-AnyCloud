@@ -9,13 +9,13 @@ use Laminas\ServiceManager\Factory\FactoryInterface;
 class AnyCloudFactory implements FactoryInterface
 {
     const SERVICE_NAMES = [
-        'aws'           => Store\Aws::class,
-        'azure'         => Store\Azure::class,
+        'aws' => Store\Aws::class,
+        'azure' => Store\Azure::class,
         'digital_ocean' => Store\DigitalOcean::class,
-        'dropbox'       => Store\Dropbox::class,
-        'google'        => Store\Google::class,
-        'scaleway'      => Store\Scaleway::class,
-        'wasabi'        => Store\Wasabi::class,
+        'dropbox' => Store\Dropbox::class,
+        'google' => Store\Google::class,
+        'scaleway' => Store\Scaleway::class,
+        'wasabi' => Store\Wasabi::class,
     ];
 
     /**
@@ -35,6 +35,6 @@ class AnyCloudFactory implements FactoryInterface
             return $serviceLocator->get(self::SERVICE_NAMES[$adapter]);
         }
 
-        throw new \Omeka\Service\Exception\ConfigException('Bad value for anycloud_adapter: '.$adapter);
+        throw new \Omeka\Service\Exception\ConfigException('Bad value for anycloud_adapter: ' . $adapter);
     }
 }
