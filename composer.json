@@ -1,10 +1,16 @@
 {
     "require": {
-        "php": ">=7.4",
+        "php": ">=8.2",
         "league/flysystem": "^3.0.0",
         "league/flysystem-aws-s3-v3": "^3.12",
-        "league/flysystem-azure-blob-storage": "^3.10",
-        "spatie/flysystem-dropbox": "^2.0",
-        "league/flysystem-google-cloud-storage": "^3.0"
+        "azure-oss/storage-blob-flysystem": "^2.2",
+        "spatie/flysystem-dropbox": "^3.1",
+        "league/flysystem-google-cloud-storage": "^3.34",
+        "google/cloud-storage": "^2.0"
+    },
+    "config": {
+        "platform": {
+            "php": "8.2.0"
+        }
     }
 }
